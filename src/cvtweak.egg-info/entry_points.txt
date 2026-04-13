@@ -1,0 +1,2 @@
+[console_scripts]
+cvtweak = cvtweak.cli:app

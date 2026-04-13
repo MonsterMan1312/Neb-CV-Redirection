@@ -1,0 +1,8 @@
+Build experience with Backbone, Data Center, and Network Infrastructure Engineering teams through rotational experiences during your first year
+Build, manage and maintain multi-vendor, multi-protocol data center and backbone networks
+Develop optimized network monitoring systems
+Design, and deploy new network architectures
+Develop automated methods to mitigate and remediate network events
+Analyze data to diagnose and identify root causes to network issues
+Actively engage in technical discussions to solve engineering challenges
+Develop and maintain consistency within the network infrastructure

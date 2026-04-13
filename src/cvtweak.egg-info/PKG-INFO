@@ -1,0 +1,56 @@
+Metadata-Version: 2.4
+Name: cvtweak
+Version: 0.1.0
+Summary: CLI to tailor CV and cover letter Markdown from masters + job requirements via LLM
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: typer>=0.12.0
+Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: openai>=1.40.0
+Requires-Dist: pyyaml>=6.0
+
+# CV TWEAKER (cvtweak)
+
+CLI tool that keeps canonical Markdown masters for your CV and cover letter, plus a YAML profile for your transition story, then uses the OpenAI API to produce tailored copies for a specific job posting.
+
+## Setup
+
+Requires Python 3.11+.
+
+```bash
+cd "/path/to/CV TWEAKER"
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e .
+```
+
+Copy `.env.example` to `.env` and set `OPENAI_API_KEY`. Optionally set `OPENAI_MODEL` (default: `gpt-4o-mini`). **Do not commit `.env`.**
+
+## Usage
+
+1. Initialize templates (once per project folder):
+
+   ```bash
+   cvtweak init
+   ```
+
+2. Edit `masters/cv.md`, `masters/cover-letter.md`, and `config/profile.yaml` with your real content.
+
+3. Save the job ad text (e.g. `requirements.txt`) and run:
+
+   ```bash
+   cvtweak tweak --title "Junior IT Engineer" --requirements requirements.txt
+   ```
+
+   To pipe the ad text instead, use `--requirements -` and write stdin (end with Ctrl-D on Unix).
+
+Output appears under `output/<slug-from-title>_<YYYYMMDD_HHMM>/` as `cv.md` and `cover-letter.md`.
+
+## Export to PDF or DOCX
+
+If you use [Pandoc](https://pandoc.org/), from an output folder:
+
+```bash
+pandoc cv.md -o cv.pdf
+pandoc cover-letter.md -o cover-letter.docx
+```
